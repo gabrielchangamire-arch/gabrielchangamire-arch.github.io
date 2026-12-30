@@ -3,13 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Gabriel Changamire: production engineering, SRE, and Linux. Linux kernel, psutil, and Glances contributor; 2026 Meta x MLH Production Engineering Fellow.">
-<title>Gabriel Changamire - Production Engineering</title>
+<meta name="description" content="Gabriel Changamire: systems, software, and production engineering (SRE). 24 patches accepted upstream, including Meta's QUIC stack, Anza's Solana tooling, and the Linux kernel. CS at Bellevue College.">
+<title>Gabriel Changamire - Systems, Software &amp; Production Engineering</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gabrielchangamire-arch.github.io/">
+<meta property="og:title" content="Gabriel Changamire - Systems, Software &amp; Production Engineering">
+<meta property="og:description" content="24 patches accepted upstream: Meta's QUIC stack, Anza's Solana tooling, and the Linux kernel. Projects in Rust, C++, and Python.">
+<meta property="og:image" content="https://gabrielchangamire-arch.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23060810'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%2300d4ff'%3EGC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#060810;--surface:#0d1117;--card:#111827;--accent:#00d4ff;--accent2:#7c3aed;--text:#f0f4f8;--muted:#8892a4;--border:rgba(0,212,255,0.15);--ok:#3ddc97;--sans:'IBM Plex Sans',system-ui,sans-serif}
+:root{--bg:#060810;--surface:#0d1117;--card:#111827;--accent:#00d4ff;--accent2:#7c3aed;--text:#f0f4f8;--muted:#8892a4;--border:rgba(0,212,255,0.15);--ok:#3ddc97;--sell:#ff6b81;--sans:'IBM Plex Sans',system-ui,sans-serif}
 ::selection{background:rgba(0,212,255,0.3);color:#fff}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'Space Mono',monospace;overflow-x:hidden}
@@ -26,7 +35,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 3rem;display:
 .hero-tag{font-size:0.7rem;letter-spacing:0.3em;color:var(--accent);text-transform:uppercase;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s 0.3s forwards}
 .hero-name{font-family:'Syne',sans-serif;font-size:clamp(3rem,4.6vw,4.6rem);font-weight:800;line-height:0.95;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s 0.5s forwards}
 .hero-name span{color:var(--accent);display:block}
-.hero-desc{font-family:var(--sans);font-size:1.05rem;color:var(--muted);line-height:1.8;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.8s 0.7s forwards}
+.hero-desc{font-family:var(--sans);font-size:1.1rem;color:var(--muted);line-height:1.75;margin-bottom:2.25rem;max-width:36rem;opacity:0;animation:fadeUp 0.8s 0.7s forwards}
 .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;opacity:0;animation:fadeUp 0.8s 0.9s forwards}
 .btn{padding:0.85rem 1.9rem;font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all 0.3s}
 .btn-primary{background:var(--accent);color:var(--bg);font-weight:700}
@@ -35,61 +44,79 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 3rem;display:
 .btn-secondary:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 20px rgba(0,212,255,0.1)}
 .hero-stats{display:flex;gap:3rem;padding-top:2rem;border-top:1px solid var(--border);opacity:0;animation:fadeUp 0.8s 1.1s forwards}
 .stat{display:flex;flex-direction:column;gap:0.35rem}
-.stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);line-height:1}
-.stat-label{font-size:0.65rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase}
-.hero-visual{display:flex;flex-direction:column;align-items:center;gap:4.5rem}
-.hero-cube-wrap{display:flex;justify-content:center;align-items:center;opacity:0;animation:fadeIn 1s 1.3s forwards}
-.cube-container{--c:200px;width:var(--c);height:var(--c);perspective:700px}
-.cube{width:100%;height:100%;transform-style:preserve-3d;animation:rotateCube 14s linear infinite}
-.face{position:absolute;width:var(--c);height:var(--c);border:1px solid rgba(0,212,255,0.35);background:rgba(0,212,255,0.04);display:flex;align-items:center;justify-content:center;font-size:0.7rem;letter-spacing:0.25em;color:rgba(0,212,255,0.5);text-transform:uppercase;backdrop-filter:blur(2px)}
-.face.front{transform:translateZ(calc(var(--c) / 2))}
-.face.back{transform:rotateY(180deg) translateZ(calc(var(--c) / 2))}
-.face.left{transform:rotateY(-90deg) translateZ(calc(var(--c) / 2))}
-.face.right{transform:rotateY(90deg) translateZ(calc(var(--c) / 2))}
-.face.top{transform:rotateX(90deg) translateZ(calc(var(--c) / 2))}
-.face.bottom{transform:rotateX(-90deg) translateZ(calc(var(--c) / 2))}
-.hero-term-wrap{width:100%;display:flex;justify-content:center;opacity:0;animation:fadeIn 1s 1.1s forwards}
-.term{position:relative;z-index:2;width:100%;max-width:520px;background:rgba(13,17,23,0.85);border:1px solid rgba(0,212,255,0.25);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,0.5),0 0 60px rgba(0,212,255,0.06);backdrop-filter:blur(8px);overflow:hidden}
-.term-bar{display:flex;align-items:center;gap:0.45rem;padding:0.75rem 1rem;border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02)}
-.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a3344}
-.term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
-.term-title{margin-left:auto;margin-right:auto;font-size:0.65rem;letter-spacing:0.15em;color:var(--muted)}
-.term-body{padding:1.25rem 1.25rem 1.5rem;font-size:0.78rem;line-height:1.75;min-height:15.5rem}
-.term-line{white-space:pre-wrap;overflow-wrap:anywhere}
-.term-cmd::before{content:'gabriel@prod:~$ ';color:var(--accent)}
-.term-out{color:var(--muted)}
-.term-out b{color:var(--ok);font-weight:400}
-.term-out em{color:#febc2e;font-style:normal}
-.caret{display:inline-block;width:0.55em;height:1.05em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
-.js .term-line{display:none}.js .term-line.shown{display:block}
+.stat-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.stat-label{font-size:0.65rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;max-width:11rem;line-height:1.5}
+.hero-visual{display:flex;flex-direction:column;align-items:center;gap:1.5rem;perspective:1100px;opacity:0;animation:fadeIn 1s 1.1s forwards}
+.book{--rx:7deg;--ry:-13deg;width:100%;max-width:460px;background:rgba(13,17,23,0.9);border:1px solid rgba(0,212,255,0.3);border-radius:10px;box-shadow:-30px 40px 90px rgba(0,0,0,0.55),0 0 70px rgba(0,212,255,0.09);transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform 0.25s ease-out;overflow:hidden;will-change:transform}
+.book-bar{display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1rem;border-bottom:1px solid var(--border);background:rgba(255,255,255,0.02);font-size:0.62rem;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase}
+.book-live{color:var(--ok);display:flex;align-items:center;gap:0.45rem}
+.book-live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blink 1.6s ease-in-out infinite}
+.book-head,.lvl{display:grid;grid-template-columns:1fr 1fr 1fr;padding:0.24rem 1rem;font-size:0.74rem;font-variant-numeric:tabular-nums}
+.book-head{font-size:0.58rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;padding-top:0.7rem;padding-bottom:0.4rem}
+.book-head span:nth-of-type(n+2),.lvl span:nth-of-type(n+2){text-align:right}
+.lvl{position:relative;color:var(--text)}
+.lvl i{position:absolute;right:0;top:1px;bottom:1px;width:calc(var(--d,0) * 100%);transition:width 0.35s ease-out}
+.lvl span{position:relative;z-index:1}
+.lvl.ask i{background:rgba(255,107,129,0.17)}
+.lvl.bid i{background:rgba(61,220,151,0.17)}
+.lvl.ask span:first-of-type{color:var(--sell)}
+.lvl.bid span:first-of-type{color:var(--ok)}
+.book-mid{display:flex;justify-content:space-between;align-items:baseline;margin:0.35rem 0;padding:0.5rem 1rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:0.66rem;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase}
+.book-mid b{font-family:'Syne',sans-serif;font-size:1.3rem;letter-spacing:0;color:var(--text);transition:color 0.2s;font-variant-numeric:tabular-nums}
+.book-mid b.up{color:var(--ok)}
+.book-mid b.dn{color:var(--sell)}
+.tape{padding:0.55rem 1rem 0.85rem;font-size:0.68rem;color:var(--muted);height:4.9rem;overflow:hidden;border-top:1px solid var(--border);margin-top:0.35rem;font-variant-numeric:tabular-nums}
+.tape div{display:grid;grid-template-columns:1fr 1fr 1fr;line-height:1.7}
+.tape span:nth-child(n+2){text-align:right}
+.tape .b{color:var(--ok)}
+.tape .s{color:var(--sell)}
+.book-cap{font-family:var(--sans);font-size:0.82rem;color:var(--muted);line-height:1.6;max-width:430px;text-align:center}
+.book-cap a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--border);transition:color 0.3s,border-color 0.3s}
+.book-cap a:hover{color:var(--accent);border-color:var(--accent)}
 section{position:relative;z-index:1;padding:6rem 3rem;max-width:1400px;margin:0 auto}
-.section-header{display:flex;align-items:center;gap:1rem;margin-bottom:3rem}
+.section-header{display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem}
 .section-num{font-size:0.65rem;letter-spacing:0.3em;color:var(--accent);text-transform:uppercase}
 .section-line{flex:1;height:1px;background:var(--border)}
-#about-wrap,#experience-wrap,#contact-wrap{background:var(--surface);position:relative;z-index:1}
+.section-lede{font-family:var(--sans);color:var(--muted);font-size:1rem;line-height:1.7;max-width:44rem;margin:-1rem 0 2rem}
+#opensource-wrap,#about-wrap,#contact-wrap{background:var(--surface);position:relative;z-index:1}
+.os-list{border-top:1px solid var(--border)}
+.os-row{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,3fr) minmax(0,1.1fr);gap:0.5rem 2.5rem;align-items:baseline;padding:1.2rem 0;border-bottom:1px solid var(--border)}
+.os-org{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem}
+.os-org small{display:block;margin-top:0.35rem;font-family:'Space Mono',monospace;font-weight:400;font-size:0.58rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase}
+.os-what{font-family:var(--sans);font-size:0.96rem;color:var(--muted);line-height:1.65}
+.os-what b{color:var(--accent);font-weight:600}
+.os-links{display:flex;flex-wrap:wrap;gap:0.35rem 0.9rem;justify-content:flex-end}
+.os-links a{font-size:0.7rem;letter-spacing:0.05em;color:var(--muted);text-decoration:none;transition:color 0.3s}
+.os-links a:hover{color:var(--accent)}
+.os-more{margin-top:1.75rem;font-family:var(--sans);font-size:0.9rem;color:var(--muted);line-height:1.7}
+.os-more a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--border);transition:color 0.3s,border-color 0.3s}
+.os-more a:hover{color:var(--accent);border-color:var(--accent)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-.about-text p{font-family:var(--sans);color:var(--muted);line-height:1.8;font-size:1rem;margin-bottom:1rem}
-.about-text p strong,.hero-desc strong{color:var(--text);font-weight:600}
+.about-text p{font-family:var(--sans);color:var(--muted);line-height:1.8;font-size:1.05rem;margin-bottom:1rem}
+.about-text p strong{color:var(--text);font-weight:600}
 .skill-groups{display:flex;flex-direction:column;gap:1.25rem}
 .skill-group{border-left:1px solid var(--border);padding-left:1rem}
 .skill-label{font-size:0.6rem;letter-spacing:0.25em;color:var(--accent);text-transform:uppercase;margin-bottom:0.4rem}
 .skill-list{font-family:var(--sans);font-size:0.9rem;color:var(--muted);line-height:1.7}
 .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
-.project-card{background:var(--card);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden;transition:all 0.4s}
+.project-card{background:linear-gradient(135deg,var(--card),rgba(0,212,255,0.03));border:1px solid rgba(0,212,255,0.25);padding:2rem;position:relative;overflow:hidden;transition:all 0.4s;display:flex;flex-direction:column}
 .project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
-.project-card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,0.4);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+.project-card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,0.45);box-shadow:0 20px 60px rgba(0,0,0,0.4)}
 .project-card:hover::before{transform:scaleX(1)}
 .project-card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 0.3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(0,212,255,0.08),transparent 60%)}
 .project-card:hover::after{opacity:1}
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease,border-color 0.4s,box-shadow 0.4s}
 .js .reveal.visible{opacity:1;transform:none}
 .js .project-card.reveal.visible:hover{transform:translateY(-4px)}
-.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);margin-right:0.6rem;vertical-align:1px}
 .project-tag{font-size:0.6rem;letter-spacing:0.25em;color:var(--accent);text-transform:uppercase;margin-bottom:1rem}
 .project-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:0.75rem}
-.project-desc{font-family:var(--sans);font-size:0.92rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
-.project-note{font-size:0.72rem;color:var(--accent);margin-bottom:1.25rem;padding:0.5rem 0.75rem;border-left:2px solid var(--accent);background:rgba(0,212,255,0.04);letter-spacing:0.05em}
-.project-metric{font-size:0.7rem;color:var(--text);line-height:1.6;margin:-0.5rem 0 1.25rem;padding:0.5rem 0.75rem;border-left:2px solid var(--accent);background:rgba(0,212,255,0.04)}
+.project-desc{font-family:var(--sans);font-size:0.95rem;color:var(--muted);line-height:1.65;margin-bottom:1.25rem}
+.project-metric{font-size:0.7rem;color:var(--text);line-height:1.7;margin-bottom:1.25rem;padding:0.55rem 0.75rem;border-left:2px solid var(--accent);background:rgba(0,212,255,0.04)}
+.project-stack{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem}
+.stack-item{font-size:0.6rem;padding:0.25rem 0.6rem;border:1px solid rgba(167,139,250,0.3);color:#a78bfa;letter-spacing:0.1em}
+.project-links{display:flex;gap:1rem;margin-top:auto}
+.project-link{font-size:0.7rem;letter-spacing:0.1em;text-decoration:none;color:var(--muted);text-transform:uppercase;transition:color 0.3s;display:flex;align-items:center;gap:0.4rem}
+.project-link:hover{color:var(--accent)}
 .more-projects{margin-top:2.5rem}
 .more-title{font-size:0.65rem;letter-spacing:0.3em;color:var(--muted);text-transform:uppercase;margin-bottom:1rem}
 .more-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0.25rem 1.5rem}
@@ -97,22 +124,16 @@ section{position:relative;z-index:1;padding:6rem 3rem;max-width:1400px;margin:0 
 .more-list a{font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;color:var(--text);text-decoration:none;transition:color 0.3s}
 .more-list a:hover{color:var(--accent)}
 .more-list span{font-family:var(--sans);font-size:0.85rem;color:var(--muted)}
-.project-stack{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem}
-.stack-item{font-size:0.6rem;padding:0.25rem 0.6rem;border:1px solid rgba(167,139,250,0.3);color:#a78bfa;letter-spacing:0.1em}
-.project-links{display:flex;gap:1rem}
-.project-link{font-size:0.7rem;letter-spacing:0.1em;text-decoration:none;color:var(--muted);text-transform:uppercase;transition:color 0.3s;display:flex;align-items:center;gap:0.4rem}
-.project-link:hover{color:var(--accent)}
-.project-featured{border-color:rgba(0,212,255,0.3);background:linear-gradient(135deg,var(--card),rgba(0,212,255,0.03))}
 .timeline{position:relative;padding-left:2rem}
 .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
-.timeline-item{position:relative;margin-bottom:3rem}
+.timeline-item{position:relative;margin-bottom:2.5rem}
 .js .timeline-item{opacity:0;transform:translateX(-20px);transition:all 0.6s}
 .js .timeline-item.visible{opacity:1;transform:translateX(0)}
 .timeline-dot{position:absolute;left:-2.3rem;top:0.25rem;width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent)}
 .timeline-date{font-size:0.65rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:0.5rem}
 .timeline-role{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.25rem}
 .timeline-org{font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem}
-.timeline-desc{font-family:var(--sans);font-size:0.92rem;color:var(--muted);line-height:1.7}
+.timeline-desc{font-family:var(--sans);font-size:0.92rem;color:var(--muted);line-height:1.7;max-width:52rem}
 #contact{text-align:center}
 .contact-inner{max-width:600px;margin:0 auto}
 .contact-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,4rem);font-weight:800;margin-bottom:1rem}
@@ -124,15 +145,13 @@ section{position:relative;z-index:1;padding:6rem 3rem;max-width:1400px;margin:0 
 footer{position:relative;z-index:1;padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto}
 .footer-text{font-size:0.7rem;color:var(--muted);letter-spacing:0.1em}
 .footer-accent{color:var(--accent)}
-@media(max-width:1100px){.hero-grid{grid-template-columns:1fr;gap:3rem}.hero-visual{display:contents}.hero-cube-wrap{order:-1;padding:1.5rem 0}.cube-container{--c:180px}.hero-term-wrap{justify-content:flex-start}.term-body{min-height:0}.hero-name{font-size:min(5.5rem,calc((100vw - 7rem) / 10.4))}}
-@media(max-width:900px){.about-grid{grid-template-columns:1fr}nav{padding:1rem 1.5rem}.nav-links{gap:1rem}section{padding:4rem 1.5rem}#hero{padding:6rem 1.5rem 3rem}.hero-stats{gap:1.5rem;flex-wrap:wrap}}
-@media(max-width:600px){.nav-links{display:none}.hero-grid>*{min-width:0}.hero-name{font-size:calc((100vw - 3.5rem) / 10.4)}.hero-tag{letter-spacing:.12em;overflow-wrap:anywhere}.hero-stats{display:grid;grid-template-columns:1fr}.stat{min-width:0}.projects-grid{grid-template-columns:1fr}.project-card{padding:1.5rem}.project-links{flex-wrap:wrap}footer{padding:2rem 1.5rem;flex-direction:column;gap:.75rem;text-align:center}}
-@media(max-width:600px){.more-list{grid-template-columns:1fr}}
+@media(max-width:1100px){.hero-grid{grid-template-columns:1fr;gap:3rem}.hero-visual{align-items:flex-start;perspective:none}.book{transform:none;box-shadow:0 30px 80px rgba(0,0,0,0.5),0 0 60px rgba(0,212,255,0.06)}.book-cap{text-align:left}.hero-name{font-size:min(5.5rem,calc((100vw - 7rem) / 10.4))}}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:2.5rem}nav{padding:1rem 1.5rem}.nav-links{gap:1rem}section{padding:4rem 1.5rem}#hero{padding:6rem 1.5rem 3rem}.hero-stats{gap:1.5rem;flex-wrap:wrap}.os-row{grid-template-columns:1fr;gap:0.5rem}.os-links{justify-content:flex-start}}
+@media(max-width:600px){.nav-links{display:none}.hero-grid>*{min-width:0}.hero-name{font-size:calc((100vw - 3.5rem) / 10.4)}.hero-tag{letter-spacing:.12em;overflow-wrap:anywhere}.hero-stats{display:grid;grid-template-columns:1fr}.stat{min-width:0}.stat-label{max-width:none}.projects-grid{grid-template-columns:1fr}.project-card{padding:1.5rem}.project-links{flex-wrap:wrap}.more-list{grid-template-columns:1fr}footer{padding:2rem 1.5rem;flex-direction:column;gap:.75rem;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}#bg-canvas{display:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes blink{50%{opacity:0}}
-@keyframes rotateCube{0%{transform:rotateX(0) rotateY(0)}100%{transform:rotateX(360deg) rotateY(720deg)}}
+@keyframes blink{50%{opacity:0.25}}
 </style>
 </head>
 <body>
@@ -140,9 +159,9 @@ footer{position:relative;z-index:1;padding:2rem 3rem;border-top:1px solid var(--
 <nav>
 <div class="nav-logo">GC_</div>
 <div class="nav-links">
-<a href="#about">About</a>
-<a href="#projects">Projects</a>
 <a href="#opensource">Open Source</a>
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
 <a href="#experience">Experience</a>
 <a href="#contact">Contact</a>
 </div>
@@ -150,215 +169,206 @@ footer{position:relative;z-index:1;padding:2rem 3rem;border-top:1px solid var(--
 <section id="hero">
 <div class="hero-grid">
 <div>
-<div class="hero-tag">// Production Engineering &middot; SRE &middot; Linux</div>
+<div class="hero-tag">// Systems &middot; Software &middot; Production Engineering / SRE</div>
 <h1 class="hero-name">Gabriel<span>Changamire</span></h1>
-<p class="hero-desc">CS student at Bellevue College and 2026 Meta &times; MLH Production Engineering Fellow. I build, deploy, monitor, and debug Linux services in Python, C++, and Bash &mdash; and when the tools I depend on break, I fix them upstream. My patches are in the Linux kernel, psutil, and Glances.</p>
+<p class="hero-desc">CS student at Bellevue College. I track down slow and broken paths in systems software and land measured fixes upstream: in Meta's QUIC stack, Anza's Solana tooling, and the Linux kernel.</p>
 <div class="hero-btns">
-<a href="#projects" class="btn btn-primary">View Projects</a>
-<a href="#contact" class="btn btn-secondary">Get In Touch</a>
+<a href="#opensource" class="btn btn-primary">See the work</a>
+<a href="#contact" class="btn btn-secondary">Get in touch</a>
 </div>
 <div class="hero-stats">
+<div class="stat"><div class="stat-num" data-count="24">24</div><div class="stat-label">Upstream patches accepted</div></div>
+<div class="stat"><div class="stat-num" data-count="10" data-suffix="&times;">10&times;</div><div class="stat-label">Faster Solana test harness</div></div>
 <div class="stat"><div class="stat-num">7.3</div><div class="stat-label">Linux release carrying my patch</div></div>
-<div class="stat"><div class="stat-num">5</div><div class="stat-label">Upstream patches accepted</div></div>
-<div class="stat"><div class="stat-num">3.67</div><div class="stat-label">GPA</div></div>
 </div>
 </div>
 <div class="hero-visual">
-<div class="hero-cube-wrap" aria-hidden="true">
-<div class="cube-container">
-<div class="cube">
-<div class="face front">Python</div>
-<div class="face back">Cloud</div>
-<div class="face left">Linux</div>
-<div class="face right">Build</div>
-<div class="face top">Ship</div>
-<div class="face bottom">Learn</div>
+<div class="book" id="book" aria-hidden="true">
+<div class="book-bar"><span>Order book &middot; simulated</span><span class="book-live">matching</span></div>
+<div class="book-head"><span>Price</span><span>Size</span><span>Total</span></div>
+<div id="asks"></div>
+<div class="book-mid"><span>Last</span><b id="book-last">100.00</b><span id="book-spread">spread 0.05</span></div>
+<div id="bids"></div>
+<div class="tape" id="tape"></div>
 </div>
-</div>
-</div>
-<div class="hero-term-wrap" aria-hidden="true">
-<div class="term">
-<div class="term-bar"><i></i><i></i><i></i><span class="term-title">ssh gabriel@prod</span></div>
-<div class="term-body" id="term">
-<div class="term-line term-cmd">whoami</div>
-<div class="term-line term-out">gabriel changamire &mdash; production engineering &middot; sre &middot; linux</div>
-<div class="term-line term-cmd">git log --oneline --author=Changamire v7.3</div>
-<div class="term-line term-out"><em>0d0c71cb9cb9</em> staging: sm750fb: rename CamelCase parameters in sm750_accel.h</div>
-<div class="term-line term-cmd">gh pr list --author=@me --state=merged</div>
-<div class="term-line term-out"><b>&#10003;</b> giampaolo/psutil#2865<br><b>&#10003;</b> nicolargo/glances#3614<br><b>&#10003;</b> nicolargo/glances#3733</div>
-<div class="term-line term-cmd">systemctl is-active learning</div>
-<div class="term-line term-out"><b>active</b></div>
-<div class="term-line term-cmd" id="term-last"><span class="caret"></span></div>
-</div>
-</div>
-</div>
+<p class="book-cap">Price-time priority, running live in your browser. The same rules as my <a href="https://github.com/gabrielchangamire-arch/cpp-matching-engine" target="_blank" rel="noopener">C++ matching engine</a> and <a href="https://github.com/gabrielchangamire-arch/solana-order-book" target="_blank" rel="noopener">on-chain Solana order book</a>.</p>
 </div>
 </div>
 </section>
-<div id="about-wrap">
-<section id="about">
-<div class="section-header"><span class="section-num">01 // About</span><div class="section-line"></div></div>
-<div class="about-grid">
-<div class="about-text">
-<p>I came to computer science because technology is one of the strongest levers we have for <strong>reducing suffering</strong>, and the systems that do that work have to stay up. That is what draws me to production engineering: understanding how Linux, networks, and services fail, and making recovery fast and boring.</p>
-<p>My projects share one rule: <strong>every reliability claim is backed by evidence</strong> committed to the repo &mdash; load tests, failure drills, convergence measurements, and postmortems.</p>
-<p>I completed the Meta-sponsored MLH Production Engineering Fellowship and am now a Software Engineering Fellow in MLH's Solana track. I also tutor CS at Bellevue College and am a Mentors in Tech fellow.</p>
+<div id="opensource-wrap">
+<section id="opensource">
+<div class="section-header"><span class="section-num">01 // Open Source</span><div class="section-line"></div></div>
+<p class="section-lede">Self-directed work, merged by the maintainers. Each change ships with a benchmark or a test that fails without it.</p>
+<div class="os-list">
+<div class="os-row reveal">
+<div class="os-org">Anza &middot; Mollusk<small>Solana test harness &middot; Rust</small></div>
+<div class="os-what">Took a simulated transfer from <b>15 &micro;s to 1.5 &micro;s</b> across four PRs: build the runtime once, reuse the sysvar cache, and drop per-call hash sets.</div>
+<div class="os-links"><a href="https://github.com/anza-xyz/mollusk/pull/364" target="_blank" rel="noopener">#364</a><a href="https://github.com/anza-xyz/mollusk/pull/365" target="_blank" rel="noopener">#365</a><a href="https://github.com/anza-xyz/mollusk/pull/371" target="_blank" rel="noopener">#371</a><a href="https://github.com/anza-xyz/mollusk/pull/374" target="_blank" rel="noopener">#374</a><a href="https://github.com/anza-xyz/mollusk/pull/397" target="_blank" rel="noopener">#397</a></div>
 </div>
-<div class="skill-groups">
-<div class="skill-group"><div class="skill-label">Languages</div><div class="skill-list">Python &middot; C++20 &middot; C &middot; Bash &middot; Java &middot; SQL &middot; TypeScript &middot; Rust</div></div>
-<div class="skill-group"><div class="skill-label">Linux &amp; Networking</div><div class="skill-list">systemd &middot; /proc &middot; strace &middot; perf &middot; tcpdump &middot; ss &middot; journalctl &middot; TCP/IP &middot; DNS &middot; TLS &middot; BGP / ECMP / BFD &middot; FRR &middot; Nginx</div></div>
-<div class="skill-group"><div class="skill-label">Infrastructure</div><div class="skill-list">Docker / Compose &middot; Kubernetes &middot; GitHub Actions &middot; AWS &middot; DigitalOcean &middot; Oracle Cloud</div></div>
-<div class="skill-group"><div class="skill-label">Observability &amp; Testing</div><div class="skill-list">Prometheus &middot; Grafana &middot; Alertmanager &middot; k6 &middot; pytest &middot; GoogleTest &middot; ASan / TSan &middot; libFuzzer</div></div>
-<div class="skill-group"><div class="skill-label">Data &amp; Frameworks</div><div class="skill-list">PostgreSQL &middot; MySQL / MariaDB &middot; Redis Streams &middot; SQLite &middot; FastAPI &middot; Flask &middot; React</div></div>
+<div class="os-row reveal">
+<div class="os-org">Anza &middot; Agave<small>Solana validator &middot; Rust</small></div>
+<div class="os-what">Stopped copying every program log line twice, making log collection <b>14% faster</b>, and cut a per-transaction compute-budget check by 9%.</div>
+<div class="os-links"><a href="https://github.com/anza-xyz/agave/pull/17120" target="_blank" rel="noopener">#17120</a><a href="https://github.com/anza-xyz/agave/pull/16932" target="_blank" rel="noopener">#16932</a></div>
+</div>
+<div class="os-row reveal">
+<div class="os-org">Meta &middot; mvfst<small>QUIC transport &middot; C++ / CMake</small></div>
+<div class="os-what">Found that the open-source build silently skipped about 10% of the test suite. Restored 313 client tests and recovered <b>328 more</b> that ctest never ran.</div>
+<div class="os-links"><a href="https://github.com/meta/mvfst/pull/494" target="_blank" rel="noopener">#494</a><a href="https://github.com/meta/mvfst/pull/497" target="_blank" rel="noopener">#497</a></div>
+</div>
+<div class="os-row reveal">
+<div class="os-org">Meta &middot; Time<small>PTP time sync &middot; Go</small></div>
+<div class="os-what">Fixed clock selection that could leave a server with <b>no time source</b> even when a valid grandmaster was available.</div>
+<div class="os-links"><a href="https://github.com/meta/time/pull/613" target="_blank" rel="noopener">#613</a></div>
+</div>
+<div class="os-row reveal">
+<div class="os-org">Linux kernel<small>sm750fb staging driver &middot; C</small></div>
+<div class="os-what">Two patches applied by Greg Kroah-Hartman with no revisions requested. The first shipped in <b>mainline v7.3</b>.</div>
+<div class="os-links"><a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=0d0c71cb9cb92cceff582c15a17c1cb8961eb140" target="_blank" rel="noopener">Patch 1</a><a href="https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git/commit/?id=9d8d6a3ac7d8ec8c4fb1fca0f22ef8016b0efd6b" target="_blank" rel="noopener">Patch 2</a></div>
+</div>
+<div class="os-row reveal">
+<div class="os-org">LiteSVM<small>Solana VM for tests &middot; Rust</small></div>
+<div class="os-what">Made transaction-history eviction <b>amortized O(1)</b> instead of shifting the whole history on every transaction.</div>
+<div class="os-links"><a href="https://github.com/LiteSVM/litesvm/pull/504" target="_blank" rel="noopener">#504</a></div>
+</div>
+<div class="os-row reveal">
+<div class="os-org">PostHog<small>posthog-php &middot; PHP</small></div>
+<div class="os-what">Event batches over <b>1 MB</b> were dropped without an error. They are now split and sent.</div>
+<div class="os-links"><a href="https://github.com/PostHog/posthog-php/pull/375" target="_blank" rel="noopener">#375</a></div>
+</div>
+<div class="os-row reveal">
+<div class="os-org">Solana Foundation<small>Data aggregator &middot; Python</small></div>
+<div class="os-what"><b>Six PRs</b> behind solana.com/data: fixed price backfills that stopped after a year and history that reported today's numbers, and added real-world-asset metrics.</div>
+<div class="os-links"><a href="https://github.com/solana-foundation/solana-data-aggregator/pull/70" target="_blank" rel="noopener">#70</a><a href="https://github.com/solana-foundation/solana-data-aggregator/pull/74" target="_blank" rel="noopener">#74</a><a href="https://github.com/solana-foundation/solana-data-aggregator/pull/86" target="_blank" rel="noopener">#86</a><a href="https://github.com/solana-foundation/solana-data-aggregator/pull/92" target="_blank" rel="noopener">#92</a><a href="https://github.com/solana-foundation/solana-data-aggregator/pull/96" target="_blank" rel="noopener">#96</a><a href="https://github.com/solana-foundation/solana-data-aggregator/pull/97" target="_blank" rel="noopener">#97</a></div>
+</div>
+<div class="os-row reveal">
+<div class="os-org">psutil<small>System monitoring &middot; Python</small></div>
+<div class="os-what">Root-caused an arm64 crash in swap_memory() to a quirk in the kernel's /proc/meminfo output. <b>Merged the same day.</b></div>
+<div class="os-links"><a href="https://github.com/giampaolo/psutil/pull/2865" target="_blank" rel="noopener">#2865</a></div>
+</div>
+<div class="os-row reveal">
+<div class="os-org">Glances<small>System monitor &middot; Python</small></div>
+<div class="os-what">Cut cyclomatic complexity from <b>27 to 7</b> and 19 to 1 in two refactors, with identical output across 840 and 1,536 configurations.</div>
+<div class="os-links"><a href="https://github.com/nicolargo/glances/pull/3614" target="_blank" rel="noopener">#3614</a><a href="https://github.com/nicolargo/glances/pull/3733" target="_blank" rel="noopener">#3733</a></div>
 </div>
 </div>
+<p class="os-more">In review now: NVIDIA cuda-rust, Hugging Face xet-core, Vercel Next.js, Sentry, Supabase, and comma.ai openpilot. <a href="https://github.com/search?q=author%3Agabrielchangamire-arch+is%3Apr+is%3Aopen&amp;type=pullrequests" target="_blank" rel="noopener">See open PRs &rarr;</a></p>
 </section>
 </div>
 <section id="projects">
 <div class="section-header"><span class="section-num">02 // Projects</span><div class="section-line"></div></div>
 <div class="projects-grid">
-<div class="project-card reveal project-featured">
-<div class="project-tag">Humanitarian &middot; Featured</div>
+<div class="project-card reveal">
+<div class="project-tag">Rust &middot; On-chain</div>
+<div class="project-title">Solana Order Book</div>
+<div class="project-desc">A limit order book as a native Solana program: one fixed-size account, no heap, and fills settled inside the market account.</div>
+<div class="project-metric">About 205 compute units per fill &middot; 12,000-command differential test &middot; 48 tests</div>
+<div class="project-stack"><span class="stack-item">Rust</span><span class="stack-item">Pinocchio</span><span class="stack-item">Mollusk</span></div>
+<div class="project-links">
+<a href="https://github.com/gabrielchangamire-arch/solana-order-book" target="_blank" rel="noopener" class="project-link">GitHub &rarr;</a>
+</div>
+</div>
+<div class="project-card reveal">
+<div class="project-tag">C++ &middot; Systems</div>
+<div class="project-title">C++ Matching Engine</div>
+<div class="project-desc">A deterministic C++20 order book with price-time priority and a bounded multi-producer queue feeding one matching thread.</div>
+<div class="project-metric">+25.9% throughput from profiling &middot; 89 tests &middot; ASan / UBSan / TSan + libFuzzer</div>
+<div class="project-stack"><span class="stack-item">C++20</span><span class="stack-item">CMake</span><span class="stack-item">GoogleTest</span><span class="stack-item">libFuzzer</span></div>
+<div class="project-links">
+<a href="https://gabrielchangamire-arch.github.io/project-explainers/#cpp-matching-engine" target="_blank" rel="noopener" class="project-link">Walkthrough &rarr;</a>
+<a href="https://github.com/gabrielchangamire-arch/cpp-matching-engine" target="_blank" rel="noopener" class="project-link">GitHub &rarr;</a>
+</div>
+</div>
+<div class="project-card reveal">
+<div class="project-tag">Reliability</div>
+<div class="project-title">FleetPulse</div>
+<div class="project-desc">A Linux fleet telemetry platform: crash-safe agents, idempotent FastAPI ingestion, Redis Streams workers, and Prometheus/Grafana SLOs.</div>
+<div class="project-metric">Caching cut peak Postgres CPU 64.5% &middot; Redis outage drill lost zero work</div>
+<div class="project-stack"><span class="stack-item">Python</span><span class="stack-item">PostgreSQL</span><span class="stack-item">Redis Streams</span><span class="stack-item">Kubernetes</span></div>
+<div class="project-links">
+<a href="https://gabrielchangamire-arch.github.io/project-explainers/#fleetpulse" target="_blank" rel="noopener" class="project-link">Walkthrough &rarr;</a>
+<a href="https://github.com/gabrielchangamire-arch/fleetpulse" target="_blank" rel="noopener" class="project-link">GitHub &rarr;</a>
+</div>
+</div>
+<div class="project-card reveal">
+<div class="project-tag">Networking</div>
+<div class="project-title">NetOpsLab</div>
+<div class="project-desc">A reproducible eBGP spine-leaf fabric with ECMP and BFD, plus a Python monitor that injects failures and measures recovery.</div>
+<div class="project-metric">1.03 s outage on a BFD blackhole &middot; zero packet loss on link shutdown</div>
+<div class="project-stack"><span class="stack-item">Python</span><span class="stack-item">BGP / ECMP / BFD</span><span class="stack-item">FRRouting</span><span class="stack-item">containerlab</span></div>
+<div class="project-links">
+<a href="https://github.com/gabrielchangamire-arch/netopslab" target="_blank" rel="noopener" class="project-link">GitHub &rarr;</a>
+</div>
+</div>
+<div class="project-card reveal">
+<div class="project-tag">Humanitarian</div>
 <div class="project-title">Community Compass</div>
-<div class="project-desc">A free, ad-free directory of local help in Seattle and Bellevue &mdash; food, housing, health, legal aid, and more across 17 categories &mdash; plus vetted ways to donate and volunteer. About 75 KB of static React, no tracking.</div>
+<div class="project-desc">A free, ad-free directory of local help in Seattle and Bellevue: food, housing, health, and legal aid across 17 categories.</div>
+<div class="project-metric">About 75 KB of static React &middot; no tracking</div>
 <div class="project-stack"><span class="stack-item">React</span><span class="stack-item">Vite</span><span class="stack-item">Vitest</span><span class="stack-item">a11y</span></div>
 <div class="project-links">
-<a href="https://gabrielchangamire-arch.github.io/community-compass/" target="_blank" class="project-link">Live &rarr;</a>
-<a href="https://github.com/gabrielchangamire-arch/community-compass" target="_blank" class="project-link">GitHub &rarr;</a>
-</div>
-</div>
-<div class="project-card reveal project-featured">
-<div class="project-tag">Reliability &middot; Featured</div>
-<div class="project-title">FleetPulse</div>
-<div class="project-desc">A Linux fleet reliability platform: psutil agents with a crash-safe spool, idempotent FastAPI ingestion with a transactional outbox into PostgreSQL, Redis Streams workers, and Prometheus/Grafana SLOs, deployable to Compose or Kubernetes. Includes a read-only AI incident assistant with redacted, evidence-checked answers.</div>
-<div class="project-metric">Redis outage drill: zero lost work &middot; caching cut peak Postgres CPU 64.5% &middot; 4 workers cut backlog drain 11.0s &rarr; 4.7s</div>
-<div class="project-stack"><span class="stack-item">Python</span><span class="stack-item">FastAPI</span><span class="stack-item">PostgreSQL</span><span class="stack-item">Redis Streams</span><span class="stack-item">Prometheus / Grafana</span><span class="stack-item">Kubernetes</span></div>
-<div class="project-links">
-<a href="https://gabrielchangamire-arch.github.io/project-explainers/#fleetpulse" target="_blank" class="project-link">Walkthrough &rarr;</a>
-<a href="https://github.com/gabrielchangamire-arch/fleetpulse" target="_blank" class="project-link">GitHub &rarr;</a>
-</div>
-</div>
-<div class="project-card reveal project-featured">
-<div class="project-tag">Network Engineering &middot; Featured</div>
-<div class="project-title">NetOpsLab</div>
-<div class="project-desc">A reproducible eBGP spine-leaf fabric (containerlab + FRRouting) with ECMP and BFD, plus a Python monitor that polls routing state in parallel, injects link failures and blackholes, opens and closes incidents, and exports Prometheus metrics.</div>
-<div class="project-metric">BFD blackhole outage 1.03s &middot; zero packet loss on link shutdown and spine stop &middot; 71 unit + 2 live tests</div>
-<div class="project-stack"><span class="stack-item">Python</span><span class="stack-item">BGP / ECMP / BFD</span><span class="stack-item">FRRouting</span><span class="stack-item">containerlab</span><span class="stack-item">Prometheus</span></div>
-<div class="project-links">
-<a href="https://github.com/gabrielchangamire-arch/netopslab" target="_blank" class="project-link">GitHub &rarr;</a>
-</div>
-</div>
-<div class="project-card reveal project-featured">
-<div class="project-tag">Systems / C++ &middot; Featured</div>
-<div class="project-title">C++ Matching Engine</div>
-<div class="project-desc">A deterministic C++20 limit order book with price-time priority, partial fills, indexed cancellation, and a bounded multi-producer queue serialized through a single matching thread with backpressure.</div>
-<div class="project-metric">89 tests &middot; 12,000-command differential run &middot; ASan/UBSan/TSan + libFuzzer &middot; +25.9% throughput from profiling</div>
-<div class="project-stack"><span class="stack-item">C++20</span><span class="stack-item">CMake</span><span class="stack-item">GoogleTest</span><span class="stack-item">Concurrency</span><span class="stack-item">libFuzzer</span></div>
-<div class="project-links">
-<a href="https://gabrielchangamire-arch.github.io/project-explainers/#cpp-matching-engine" target="_blank" class="project-link">Walkthrough &rarr;</a>
-<a href="https://github.com/gabrielchangamire-arch/cpp-matching-engine" target="_blank" class="project-link">GitHub &rarr;</a>
+<a href="https://gabrielchangamire-arch.github.io/community-compass/" target="_blank" rel="noopener" class="project-link">Live &rarr;</a>
+<a href="https://github.com/gabrielchangamire-arch/community-compass" target="_blank" rel="noopener" class="project-link">GitHub &rarr;</a>
 </div>
 </div>
 <div class="project-card reveal">
-<div class="project-tag">Production &middot; Fellowship</div>
-<div class="project-title">MLH Production Deployment</div>
-<div class="project-desc">The Flask/MariaDB server I ran end to end during the fellowship: Docker Compose behind nginx with Let's Encrypt, a rate-limited write API, GitHub Actions redeploys gated on health checks, and firewalld hardening. Retired after the fellowship; the code and deploy tooling are on GitHub.</div>
-<div class="project-stack"><span class="stack-item">Docker Compose</span><span class="stack-item">nginx</span><span class="stack-item">Bash</span><span class="stack-item">GitHub Actions</span><span class="stack-item">CentOS</span></div>
-<div class="project-links">
-<a href="https://github.com/gabrielchangamire-arch/flask-portfolio-vps" target="_blank" class="project-link">GitHub &rarr;</a>
-</div>
-</div>
-<div class="project-card reveal">
-<div class="project-tag">Blockchain / Rust</div>
+<div class="project-tag">Rust &middot; Anchor</div>
 <div class="project-title">Solana Developer Passport</div>
-<div class="project-desc">A Rust/Anchor program and React/TypeScript client on Solana devnet. Wallets keep their keys and approve every write; on-chain constraints reject unauthorized and malformed writes, covered by LiteSVM tests.</div>
+<div class="project-desc">A Rust/Anchor program and React client on devnet. Wallets approve every write, and on-chain constraints reject malformed ones.</div>
+<div class="project-metric">Live on devnet &middot; constraint failures covered by LiteSVM tests</div>
 <div class="project-stack"><span class="stack-item">Rust</span><span class="stack-item">Anchor</span><span class="stack-item">TypeScript</span><span class="stack-item">React</span></div>
 <div class="project-links">
-<a href="https://gabrielchangamire-arch.github.io/project-explainers/#solana-developer-passport" target="_blank" class="project-link">Walkthrough &rarr;</a>
-<a href="https://github.com/gabrielchangamire-arch/solana-developer-passport" target="_blank" class="project-link">GitHub &rarr;</a>
-<a href="https://explorer.solana.com/address/AeTzaLcDfnov1q64W2GPEupKh427cDnUCW5NbKR9q2Ck?cluster=devnet" target="_blank" class="project-link">Devnet &rarr;</a>
-</div>
-</div>
-<div class="project-card reveal">
-<div class="project-tag">GenAI / Full-Stack</div>
-<div class="project-title">GenAI Ad Creative Studio</div>
-<div class="project-desc">A React/FastAPI workspace that turns a product brief into validated ad creative, with SQLite version history and side-by-side comparison. A mock mode runs the whole app with zero credentials; 41 backend and 5 UI tests.</div>
-<div class="project-stack"><span class="stack-item">FastAPI</span><span class="stack-item">Pydantic</span><span class="stack-item">React</span><span class="stack-item">SQLite</span></div>
-<div class="project-links">
-<a href="https://gabrielchangamire-arch.github.io/project-explainers/#genai-ad-creative-studio" target="_blank" class="project-link">Walkthrough &rarr;</a>
-<a href="https://github.com/gabrielchangamire-arch/genai-ad-creative-studio" target="_blank" class="project-link">GitHub &rarr;</a>
+<a href="https://gabrielchangamire-arch.github.io/project-explainers/#solana-developer-passport" target="_blank" rel="noopener" class="project-link">Walkthrough &rarr;</a>
+<a href="https://github.com/gabrielchangamire-arch/solana-developer-passport" target="_blank" rel="noopener" class="project-link">GitHub &rarr;</a>
+<a href="https://explorer.solana.com/address/AeTzaLcDfnov1q64W2GPEupKh427cDnUCW5NbKR9q2Ck?cluster=devnet" target="_blank" rel="noopener" class="project-link">Devnet &rarr;</a>
 </div>
 </div>
 </div>
 <div class="more-projects">
-<div class="more-title">Earlier projects</div>
+<div class="more-title">More projects</div>
 <ul class="more-list">
-<li class="reveal"><a href="https://github.com/gabrielchangamire-arch/aws-task-manager-api" target="_blank">AWS Task Manager API</a><span>FastAPI on EC2 / RDS / S3 with least-privilege IAM</span></li>
-<li class="reveal"><a href="https://github.com/gabrielchangamire-arch/distributed-job-queue-system" target="_blank">Distributed Job Queue</a><span>SQS + DynamoDB workers with idempotency and dead-letter retries</span></li>
-<li class="reveal"><a href="https://github.com/gabrielchangamire-arch/react-task-manager-dashboard" target="_blank">React Task Dashboard</a><span>Front end for the Task Manager API, 27 Vitest tests</span></li>
-<li class="reveal"><a href="https://github.com/gabrielchangamire-arch/sentiment-portfolio-tracker" target="_blank">Sentiment Portfolio Tracker</a><span>News sentiment vs. price with VADER and DistilBERT</span></li>
-<li class="reveal"><a href="https://github.com/gabrielchangamire-arch/personal-finance-tracker" target="_blank">Personal Finance Tracker</a><span>CLI + Streamlit budgeting app</span></li>
+<li class="reveal"><a href="https://github.com/gabrielchangamire-arch/solana-lens" target="_blank" rel="noopener">Solana Lens</a><span>Simulates and explains a Solana transaction before you sign it</span></li>
+<li class="reveal"><a href="https://github.com/gabrielchangamire-arch/flask-portfolio-vps" target="_blank" rel="noopener">MLH Production Deployment</a><span>Flask/MariaDB behind nginx with health-gated redeploys</span></li>
+<li class="reveal"><a href="https://github.com/gabrielchangamire-arch/genai-ad-creative-studio" target="_blank" rel="noopener">GenAI Ad Creative Studio</a><span>React/FastAPI workspace with a zero-credential mock mode</span></li>
+<li class="reveal"><a href="https://github.com/gabrielchangamire-arch/distributed-job-queue-system" target="_blank" rel="noopener">Distributed Job Queue</a><span>SQS + DynamoDB workers with idempotency and dead-letter retries</span></li>
+<li class="reveal"><a href="https://github.com/gabrielchangamire-arch/aws-task-manager-api" target="_blank" rel="noopener">AWS Task Manager API</a><span>FastAPI on EC2 / RDS / S3 with least-privilege IAM</span></li>
 </ul>
 </div>
 </section>
-<section id="opensource">
-<div class="section-header"><span class="section-num">03 // Open Source</span><div class="section-line"></div></div>
-<div class="projects-grid">
-<div class="project-card reveal project-featured">
-<div class="project-tag"><span class="status-dot"></span>Linux Kernel &middot; Mainline</div>
-<div class="project-title">sm750fb staging driver</div>
-<div class="project-desc">Two patches applied by <strong>Greg Kroah-Hartman</strong> with no revisions requested: aligned header parameter names with their definitions, clearing 10 checkpatch warnings, then fixed the driver's kernel-doc comments.</div>
-<div class="project-metric">Patch 1 shipped in mainline v7.3 &middot; Patch 2 queued in staging-next for 7.4</div>
-<div class="project-stack"><span class="stack-item">C</span><span class="stack-item">git send-email</span><span class="stack-item">checkpatch</span><span class="stack-item">kernel-doc</span></div>
-<div class="project-links">
-<a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=0d0c71cb9cb92cceff582c15a17c1cb8961eb140" target="_blank" class="project-link">Patch 1 &rarr;</a>
-<a href="https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git/commit/?id=9d8d6a3ac7d8ec8c4fb1fca0f22ef8016b0efd6b" target="_blank" class="project-link">Patch 2 &rarr;</a>
+<div id="about-wrap">
+<section id="about">
+<div class="section-header"><span class="section-num">03 // About</span><div class="section-line"></div></div>
+<div class="about-grid">
+<div class="about-text">
+<p>I got into computing because technology is one of the strongest levers we have for <strong>reducing suffering</strong>, and the systems that do that work have to be fast and stay up. That is why I'm drawn to <strong>systems, software, and production/site reliability engineering</strong>.</p>
+<p>My rule: <strong>every claim comes with evidence</strong>. A benchmark, a failing test, or a failure drill, in the PR or the repo.</p>
 </div>
-</div>
-<div class="project-card reveal project-featured">
-<div class="project-tag"><span class="status-dot"></span>psutil &middot; Merged</div>
-<div class="project-title">swap_memory() crash on arm64</div>
-<div class="project-desc">Root-caused a crash to a fixed-width quirk in the kernel's own /proc/meminfo output, reproduced it in an arm64 container, and shipped the fix with a regression test. <strong>Merged the same day.</strong></div>
-<div class="project-stack"><span class="stack-item">Python</span><span class="stack-item">Linux /proc</span><span class="stack-item">arm64</span><span class="stack-item">pytest</span></div>
-<div class="project-links">
-<a href="https://github.com/giampaolo/psutil/pull/2865" target="_blank" class="project-link">PR #2865 &rarr;</a>
-<a href="https://github.com/giampaolo/psutil/issues/2809" target="_blank" class="project-link">Issue &rarr;</a>
-</div>
-</div>
-<div class="project-card reveal project-featured">
-<div class="project-tag"><span class="status-dot"></span>Glances &middot; Merged</div>
-<div class="project-title">Two complexity refactors</div>
-<div class="project-desc">Cut the process-list header's cyclomatic complexity from 27 to 7 (identical output across 840 configurations), then plugin initialization from 19 to 1 (identical behavior across 1,536 argument combinations).</div>
-<div class="project-stack"><span class="stack-item">Python</span><span class="stack-item">Terminal UI</span><span class="stack-item">differential testing</span></div>
-<div class="project-links">
-<a href="https://github.com/nicolargo/glances/pull/3614" target="_blank" class="project-link">PR #3614 &rarr;</a>
-<a href="https://github.com/nicolargo/glances/pull/3733" target="_blank" class="project-link">PR #3733 &rarr;</a>
-</div>
+<div class="skill-groups">
+<div class="skill-group"><div class="skill-label">Languages</div><div class="skill-list">Rust &middot; C++20 &middot; C &middot; Python &middot; Go &middot; SQL &middot; TypeScript &middot; Bash</div></div>
+<div class="skill-group"><div class="skill-label">Systems &amp; Performance</div><div class="skill-list">Linux &middot; perf &middot; strace &middot; benchmarking &middot; sanitizers &middot; libFuzzer &middot; TCP/IP &middot; BGP</div></div>
+<div class="skill-group"><div class="skill-label">Infrastructure &amp; Data</div><div class="skill-list">Docker &middot; Kubernetes &middot; GitHub Actions &middot; AWS &middot; PostgreSQL &middot; Redis &middot; Prometheus / Grafana &middot; Databricks</div></div>
 </div>
 </div>
 </section>
-<div id="experience-wrap">
+</div>
 <section id="experience">
 <div class="section-header"><span class="section-num">04 // Experience &amp; Education</span><div class="section-line"></div></div>
 <div class="timeline">
-<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">Sep 2026 to Present</div><div class="timeline-role">Software Engineering Fellow</div><div class="timeline-org">MLH Fellowship (Solana)</div><div class="timeline-desc">Standardized local development for a team FastAPI + React app: reproducible installs, environment config, and setup docs; validated backend tests, health checks, and frontend builds.</div></div>
-<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">Jun 2026 to Sep 2026</div><div class="timeline-role">Production Engineering Fellow</div><div class="timeline-org">Meta &times; Major League Hacking (MLH)</div><div class="timeline-desc">12-week fellowship mentored by senior Meta engineers. Deployed and operated a Flask/MariaDB service on Linux, automated testing and deploys with GitHub Actions and Bash, and built Prometheus/Grafana monitoring and alerting.</div></div>
-<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">Jan 2026 to Present</div><div class="timeline-role">Mentors in Tech Fellow</div><div class="timeline-org">Mentors in Tech (MinT)</div><div class="timeline-desc">Mentorship from industry engineers in software engineering, cloud infrastructure, and technical interviews.</div></div>
-<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">May 2025 to Present</div><div class="timeline-role">Computer Science Tutor</div><div class="timeline-org">Bellevue College Academic Success Center</div><div class="timeline-desc">Tutor Python, Java, data structures, and algorithms for technical and non-technical learners.</div></div>
-<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">Expected Dec 2027</div><div class="timeline-role">B.S. Computer Science</div><div class="timeline-org">Bellevue College</div><div class="timeline-desc">3.67 GPA &middot; Stephen Bouska Scholarship &middot; Outstanding Student Award &middot; A.A.S., Honors, 2025</div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">Sep 2026 to Present</div><div class="timeline-role">Software Engineering Fellow</div><div class="timeline-org">MLH Fellowship &middot; Solana track</div><div class="timeline-desc">Worked with senior Solana engineers to investigate why the Solana Foundation's developer count and Electric Capital's disagree: compared both in Databricks SQL, classified the repositories only one side listed, and recounted contributors from commits. Led to an upstream PR adding 236 active Solana repositories to Electric Capital's open dataset.</div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">Jun 2026 to Sep 2026</div><div class="timeline-role">Production Engineering Fellow</div><div class="timeline-org">Meta &times; Major League Hacking (MLH)</div><div class="timeline-desc">12 weeks mentored by senior Meta engineers. Deployed and operated a Flask/MariaDB service on Linux, automated tests and deploys, and built Prometheus/Grafana monitoring and alerting.</div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">May 2025 to Present</div><div class="timeline-role">Computer Science Tutor</div><div class="timeline-org">Bellevue College Academic Success Center</div><div class="timeline-desc">Tutor Python, Java, data structures, and algorithms.</div></div>
+<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">Expected Dec 2027</div><div class="timeline-role">B.S. Computer Science</div><div class="timeline-org">Bellevue College</div><div class="timeline-desc">3.67 GPA &middot; Stephen Bouska Scholarship &middot; Outstanding Student Award &middot; Mentors in Tech fellow &middot; A.A.S. with honors, 2025</div></div>
 </div>
 </section>
-</div>
 <div id="contact-wrap">
 <section id="contact">
 <div class="contact-inner">
 <div class="section-header" style="justify-content:center"><span class="section-num">05 // Contact</span></div>
 <h2 class="contact-title">Let's <span>Build</span> Together</h2>
-<p class="contact-sub">I'm looking for production engineering, SRE, and software engineering roles. If you're building something that matters &mdash; and keeping it running &mdash; I'd like to talk.</p>
+<p class="contact-sub">I'm looking for internships and early-career roles in systems, software, and production/site reliability engineering.</p>
 <div class="contact-links">
 <a href="mailto:gaberashawn@gmail.com" class="contact-link">Email</a>
-<a href="https://www.linkedin.com/in/gabriel-changamire/" target="_blank" class="contact-link">LinkedIn</a>
-<a href="https://github.com/gabrielchangamire-arch" target="_blank" class="contact-link">GitHub</a>
+<a href="https://www.linkedin.com/in/gabriel-changamire/" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
+<a href="https://github.com/gabrielchangamire-arch" target="_blank" rel="noopener" class="contact-link">GitHub</a>
 </div>
 </div>
 </section>
@@ -370,13 +380,58 @@ footer{position:relative;z-index:1;padding:2rem 3rem;border-top:1px solid var(--
 <script>
 document.documentElement.classList.add('js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-(function(){const lines=[...document.querySelectorAll('#term .term-line')];
-if(reduce){lines.forEach(l=>l.classList.add('shown'));return}
-let i=0;function next(){if(i>=lines.length)return;const l=lines[i++];l.classList.add('shown');
-if(l.classList.contains('term-cmd')&&l.id!=='term-last'){const full=l.textContent;l.textContent='';let k=0;
-(function type(){l.textContent=full.slice(0,++k);k<full.length?setTimeout(type,28+Math.random()*40):setTimeout(next,260)})()}
-else setTimeout(next,420)}
-setTimeout(next,1300)})();
+
+/* Hero stats count up once. The HTML already holds the final values. */
+if(!reduce)document.querySelectorAll('[data-count]').forEach(el=>{
+const to=+el.dataset.count,suf=el.dataset.suffix||'';let t0;el.textContent='0'+suf;
+function frame(t){t0??=t;const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(frame)}
+setTimeout(()=>requestAnimationFrame(frame),1150)});
+
+/* Order book: a small price-time matching simulation. Prices are integer ticks of 0.05. */
+(function(){
+const book=document.getElementById('book');if(!book)return;
+const asksEl=document.getElementById('asks'),bidsEl=document.getElementById('bids'),lastEl=document.getElementById('book-last'),spreadEl=document.getElementById('book-spread'),tapeEl=document.getElementById('tape');
+const LEVELS=6,TICK=0.05,ANCHOR=2000;
+const bids=new Map(),asks=new Map(),trades=[];let last=ANCHOR,dir=0;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const px=p=>(p*TICK).toFixed(2);
+const bestBid=()=>Math.max(...bids.keys()),bestAsk=()=>Math.min(...asks.keys());
+function rows(parent,cls){const out=[];for(let i=0;i<LEVELS;i++){const r=document.createElement('div');r.className='lvl '+cls;r.innerHTML='<i></i><span></span><span></span><span></span>';parent.appendChild(r);out.push(r)}return out}
+const askRows=rows(asksEl,'ask'),bidRows=rows(bidsEl,'bid');
+for(let i=1;i<=12;i++){bids.set(ANCHOR-i,rnd(20,180));asks.set(ANCHOR+i,rnd(20,180))}
+function take(side,qty){/* side 1 = buy, lifts the lowest asks; -1 = sell, hits the highest bids */
+const m=side>0?asks:bids;let filled=0,at=null;
+while(qty>0&&m.size>3){const p=side>0?bestAsk():bestBid(),have=m.get(p),f=Math.min(have,qty);qty-=f;filled+=f;at=p;if(f===have)m.delete(p);else m.set(p,have-f)}
+if(filled){dir=at>last?1:at<last?-1:dir;last=at;trades.unshift({side,qty:filled,p:at});trades.length=Math.min(trades.length,3)}}
+function step(){
+const r=Math.random(),pull=(ANCHOR-last)/40,side=Math.random()<0.5+pull?1:-1;
+if(r<0.28)take(side,rnd(15,110));
+else if(r<0.86){const bb=bestBid(),ba=bestAsk(),inside=ba-bb>1&&Math.random()<0.5;
+if(side>0){const p=inside?bb+1:bb-rnd(0,5);bids.set(p,(bids.get(p)||0)+rnd(10,120))}
+else{const p=inside?ba-1:ba+rnd(0,5);asks.set(p,(asks.get(p)||0)+rnd(10,120))}}
+else{const m=side>0?bids:asks,keys=[...m.keys()];if(keys.length>LEVELS){const p=keys[rnd(0,keys.length-1)],q=m.get(p)-rnd(10,60);if(q>0)m.set(p,q);else m.delete(p)}}
+while(bids.size<10)bids.set(Math.min(...bids.keys())-1,rnd(20,180));
+while(asks.size<10)asks.set(Math.max(...asks.keys())+1,rnd(20,180));
+for(const p of bids.keys())if(bestBid()-p>18)bids.delete(p);
+for(const p of asks.keys())if(p-bestAsk()>18)asks.delete(p)}
+function render(){
+const a=[...asks.entries()].sort((x,y)=>x[0]-y[0]).slice(0,LEVELS),b=[...bids.entries()].sort((x,y)=>y[0]-x[0]).slice(0,LEVELS);
+let ca=0,cb=0;const at=a.map(e=>ca+=e[1]),bt=b.map(e=>cb+=e[1]),max=Math.max(ca,cb)||1;
+function fill(row,e,total){const s=row.children;s[1].textContent=px(e[0]);s[2].textContent=e[1];s[3].textContent=total;row.style.setProperty('--d',(total/max).toFixed(3))}
+a.forEach((e,i)=>fill(askRows[LEVELS-1-i],e,at[i]));b.forEach((e,i)=>fill(bidRows[i],e,bt[i]));
+lastEl.textContent=px(last);lastEl.className=dir>0?'up':dir<0?'dn':'';
+spreadEl.textContent='spread '+px(bestAsk()-bestBid());
+tapeEl.innerHTML=trades.map(t=>'<div><span class="'+(t.side>0?'b':'s')+'">'+(t.side>0?'BUY':'SELL')+'</span><span>'+t.qty+'</span><span>'+px(t.p)+'</span></div>').join('')}
+for(let i=0;i<40;i++)step();render();
+if(reduce)return;
+let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(book);
+setInterval(()=>{if(visible&&!document.hidden){step();render()}},430);
+/* The panel leans toward the pointer on wide screens. */
+const hero=document.getElementById('hero'),wide=matchMedia('(min-width:1101px) and (pointer:fine)');
+hero.addEventListener('mousemove',e=>{if(!wide.matches)return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;book.style.setProperty('--ry',(-13+x*12).toFixed(2)+'deg');book.style.setProperty('--rx',(7-y*9).toFixed(2)+'deg')});
+hero.addEventListener('mouseleave',()=>{book.style.removeProperty('--ry');book.style.removeProperty('--rx')});
+})();
+
 document.querySelectorAll('.project-card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 const canvas=document.getElementById('bg-canvas'),ctx=canvas.getContext('2d');
 let W,H,particles=[];
